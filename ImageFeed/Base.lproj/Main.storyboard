@@ -67,6 +67,7 @@
                                         <connections>
                                             <outlet property="cellImage" destination="haW-ea-N5z" id="lXX-qc-2nw"/>
                                             <outlet property="dateLabel" destination="mlb-lG-euA" id="Q2F-Zy-8tx"/>
+                                            <outlet property="likeButton" destination="xGd-HW-CVh" id="0QK-f4-di4"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>
