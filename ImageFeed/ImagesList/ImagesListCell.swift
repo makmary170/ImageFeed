@@ -9,5 +9,6 @@ import UIKit
 
 final class ImagesListCell: UITableViewCell {
     static let reuseIdentifier = "ImagesListCell"
-
+    @IBOutlet private weak var cellImage: UIImageView!
+    @IBOutlet private weak var dateLabel: UILabel!
 }
