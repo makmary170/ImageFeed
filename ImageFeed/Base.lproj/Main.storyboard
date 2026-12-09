@@ -32,7 +32,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="361" height="230"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="0.jpg" translatesAutoresizingMaskIntoConstraints="NO" id="haW-ea-N5z" userLabel="Cell Image">
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="3" translatesAutoresizingMaskIntoConstraints="NO" id="haW-ea-N5z" userLabel="Cell Image">
                                                     <rect key="frame" x="0.0" y="0.0" width="361" height="230"/>
                                                 </imageView>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="27 августа 2022" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mlb-lG-euA" userLabel="Date Label">
@@ -46,6 +46,10 @@
                                                     <state key="normal" title="Button"/>
                                                     <buttonConfiguration key="configuration" style="plain" image="Active"/>
                                                 </button>
+                                                <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Pu9-Mj-NbM" customClass="GradientView" customModule="ImageFeed" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="181" width="240" height="49"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                </view>
                                             </subviews>
                                             <constraints>
                                                 <constraint firstAttribute="bottom" secondItem="haW-ea-N5z" secondAttribute="bottom" id="1Wu-39-Mym"/>
@@ -69,6 +73,7 @@
                                         <connections>
                                             <outlet property="cellImage" destination="haW-ea-N5z" id="lXX-qc-2nw"/>
                                             <outlet property="dateLabel" destination="mlb-lG-euA" id="Q2F-Zy-8tx"/>
+                                            <outlet property="gradientView" destination="Pu9-Mj-NbM" id="oUH-ub-3af"/>
                                             <outlet property="likeButton" destination="xGd-HW-CVh" id="0QK-f4-di4"/>
                                         </connections>
                                     </tableViewCell>
@@ -98,7 +103,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="0.jpg" width="1600" height="1059"/>
+        <image name="3" width="853" height="1280"/>
         <image name="Active" width="44" height="44"/>
         <namedColor name="YP Black (iOS)">
             <color red="0.10196079313755035" green="0.10588234663009644" blue="0.13333332538604736" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
