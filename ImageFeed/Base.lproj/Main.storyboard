@@ -42,7 +42,7 @@
                                                     </constraints>
                                                 </view>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="27 августа 2022" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mlb-lG-euA" userLabel="Date Label">
-                                                    <rect key="frame" x="8" y="206" width="223" height="16"/>
+                                                    <rect key="frame" x="8" y="206" width="170" height="16"/>
                                                     <fontDescription key="fontDescription" name="font0000000030c85ef5" family="YS Text" pointSize="13"/>
                                                     <color key="textColor" name="YP White (iOS)"/>
                                                     <nil key="highlightedColor"/>
@@ -66,7 +66,7 @@
                                                 <constraint firstAttribute="trailing" secondItem="haW-ea-N5z" secondAttribute="trailing" id="baM-s7-Mi8"/>
                                                 <constraint firstItem="xGd-HW-CVh" firstAttribute="leading" secondItem="haW-ea-N5z" secondAttribute="leading" constant="299" id="f7p-uN-ULS"/>
                                                 <constraint firstItem="haW-ea-N5z" firstAttribute="bottom" secondItem="mlb-lG-euA" secondAttribute="bottom" constant="8" id="hmE-Fq-aM9"/>
-                                                <constraint firstItem="mlb-lG-euA" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="haW-ea-N5z" secondAttribute="trailing" constant="-130" id="qHr-kN-eJD"/>
+                                                <constraint firstItem="haW-ea-N5z" firstAttribute="trailing" secondItem="mlb-lG-euA" secondAttribute="trailing" constant="183" id="qHr-kN-eJD"/>
                                             </constraints>
                                         </tableViewCellContentView>
                                         <userDefinedRuntimeAttributes>
