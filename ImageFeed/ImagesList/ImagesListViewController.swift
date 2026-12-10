@@ -32,7 +32,7 @@ class ImagesListViewController: UIViewController {
 
 extension ImagesListViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        1
+        return photosName.count
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -62,11 +62,13 @@ extension ImagesListViewController: UITableViewDataSource {
         let dateNow = dateFormatter.string(from: Date.now)
         cell.dateLabel.text = dateNow
 
-        let myIndex = Int(photosName[indexPath.row])
-        if (myIndex?.isMultiple(of: 2)) != nil {
-            let likedButtonImage = UIImage(named: "Active")
-            cell.likeButton.setImage(likedButtonImage, for: .normal)
-        }
+        let likedButtonImage = UIImage(named: "Active")
+        let noLikedButtonImage = UIImage(named: "No Active")
+
+        let isLikedButton = indexPath.row.isMultiple(of: 2)
+        let image = isLikedButton ? likedButtonImage : noLikedButtonImage
+
+        cell.likeButton.setImage(image, for: .normal)
     }
 }
 
