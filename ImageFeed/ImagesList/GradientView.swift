@@ -8,20 +8,20 @@
 import UIKit
 
 final class GradientView: UIView {
+
+    private let gradient = CAGradientLayer()
+
     required init?(coder: NSCoder) {
         super.init(coder: coder)
-
-        self.initialSetup()
     }
 
-    private func initialSetup() {
+    override func layoutSubviews() {
+        super.layoutSubviews()
 
-        let gradientLayer = CAGradientLayer()
         let startColor = UIColor(red: 26, green: 27, blue: 34, alpha: 0)
-        gradientLayer.colors = [startColor, UIColor.ypGradientIOS.cgColor]
+        gradient.colors = [startColor, UIColor.ypGradientIOS.cgColor]
+        gradient.frame = bounds
 
-        gradientLayer.frame = bounds
-
-        layer.insertSublayer(gradientLayer, at: 0)
+        layer.insertSublayer(gradient, at: 0)
     }
 }
