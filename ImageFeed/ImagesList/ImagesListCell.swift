@@ -10,8 +10,8 @@ import UIKit
 final class ImagesListCell: UITableViewCell {
     @IBOutlet private weak var gradientView: UIView!
     static let reuseIdentifier = "ImagesListCell"
-    @IBOutlet private weak var cellImage: UIImageView!
-    @IBOutlet private weak var dateLabel: UILabel!
-    @IBOutlet private weak var likeButton: UIButton!
+    @IBOutlet weak var cellImage: UIImageView!
+    @IBOutlet weak var dateLabel: UILabel!
+    @IBOutlet weak var likeButton: UIButton!
 }
 
