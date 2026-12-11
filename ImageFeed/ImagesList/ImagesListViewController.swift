@@ -15,8 +15,13 @@ class ImagesListViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        tableView.contentInset = UIEdgeInsets(top: 12, left: 0, bottom: 12, right: 0)
 
         photosName = Array(0..<20).map{ "\($0)"}
+    }
+
+    private func makeImage(indexPath: IndexPath) -> UIImage? {
+        UIImage(named: photosName[indexPath.row])
     }
 
     private lazy var dateFormatter: DateFormatter = {
@@ -37,7 +42,7 @@ extension ImagesListViewController: UITableViewDataSource {
         let cell = tableView.dequeueReusableCell(withIdentifier: ImagesListCell.reuseIdentifier, for: indexPath)
 
         guard let imageListCell = cell as? ImagesListCell else {
-            return UITableViewCell()
+            fatalError("Image error")
         }
 
         configCell(for: imageListCell, with: indexPath)
@@ -47,25 +52,16 @@ extension ImagesListViewController: UITableViewDataSource {
 
     func configCell(for cell: ImagesListCell, with indexPath: IndexPath) {
 
-        let imageName = photosName[indexPath.row]
+        guard let image = makeImage(indexPath: indexPath) else { return }
 
-        if let image = UIImage(named: imageName) {
-            cell.cellImage.image = image
+        cell.cellImage.image = image
 
-        }  else {
-            return
-        }
-
-        let dateNow = dateFormatter.string(from: Date.now)
-        cell.dateLabel.text = dateNow
-
-        let likedButtonImage = UIImage(named: "Active")
-        let noLikedButtonImage = UIImage(named: "No Active")
+        cell.dateLabel.text = dateFormatter.string(from: Date.now)
 
         let isLikedButton = indexPath.row.isMultiple(of: 2)
-        let image = isLikedButton ? likedButtonImage : noLikedButtonImage
+        let likeImage = isLikedButton ? UIImage(named: "Active") : UIImage(named: "No Active")
 
-        cell.likeButton.setImage(image, for: .normal)
+        cell.likeButton.setImage(likeImage, for: .normal)
     }
 }
 
@@ -75,18 +71,18 @@ extension ImagesListViewController: UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
 
-        guard let image = UIImage(named: photosName[indexPath.row]) else { return 0 }
+        guard let image = makeImage(indexPath: indexPath) else { return 0 }
 
         let imageWidth = image.size.width
 
-        tableView.contentInset = UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16) // TODO: почему не 16 - 8 ?
+        let inserts = UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16)
 
-        let imageViewWidth = tableView.bounds.width - tableView.contentInset.left + tableView.contentInset.right
+        let imageViewWidth = tableView.bounds.width - inserts.left + inserts.right
         let ratio = imageViewWidth / imageWidth
 
         let imageViewHeight = image.size.height * ratio
 
-        let cellHeight = imageViewHeight + tableView.contentInset.top + tableView.contentInset.bottom
+        let cellHeight = imageViewHeight + inserts.top + inserts.bottom
 
         return cellHeight
     }

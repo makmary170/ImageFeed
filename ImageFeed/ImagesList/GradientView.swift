@@ -18,8 +18,7 @@ final class GradientView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
 
-        let startColor = UIColor(red: 26, green: 27, blue: 34, alpha: 0)
-        gradient.colors = [startColor, UIColor.ypGradientIOS.cgColor]
+        gradient.colors = [UIColor.ypStartGradientIOS, UIColor.ypGradientIOS.cgColor]
         gradient.frame = bounds
 
         layer.insertSublayer(gradient, at: 0)
