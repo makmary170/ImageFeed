@@ -42,7 +42,7 @@ extension ImagesListViewController: UITableViewDataSource {
         let cell = tableView.dequeueReusableCell(withIdentifier: ImagesListCell.reuseIdentifier, for: indexPath)
 
         guard let imageListCell = cell as? ImagesListCell else {
-            fatalError("Image error")
+            fatalError("Cell error")
         }
 
         configCell(for: imageListCell, with: indexPath)
@@ -75,7 +75,7 @@ extension ImagesListViewController: UITableViewDelegate {
 
         let imageWidth = image.size.width
 
-        let inserts = UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16)
+        let inserts = UIEdgeInsets(top: 4, left: 16, bottom: 4, right: 16)
 
         let imageViewWidth = tableView.bounds.width - inserts.left + inserts.right
         let ratio = imageViewWidth / imageWidth
