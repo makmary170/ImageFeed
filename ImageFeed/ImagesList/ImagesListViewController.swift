@@ -16,13 +16,10 @@ class ImagesListViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        tableView.rowHeight = 200
         photosName = Array(0..<20).map{ "\($0)"}
-
-        tableView.contentInset = UIEdgeInsets(top: 12, left: 0, bottom: 12, right: 0) // TODO: почему не 16 - 8 ?
     }
 
-    private lazy var dateFormatter: DateFormatter = { // TODO: вынести отдельно
+    private lazy var dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateStyle = .long
         formatter.timeStyle = .none
@@ -73,6 +70,24 @@ extension ImagesListViewController: UITableViewDataSource {
 }
 
 extension ImagesListViewController: UITableViewDelegate {
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {}
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+    }
 
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+
+        guard let image = UIImage(named: photosName[indexPath.row]) else { return 0 }
+
+        let imageWidth = image.size.width
+
+        tableView.contentInset = UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16) // TODO: почему не 16 - 8 ?
+
+        let imageViewWidth = tableView.bounds.width - tableView.contentInset.left + tableView.contentInset.right
+        let ratio = imageViewWidth / imageWidth
+
+        let imageViewHeight = image.size.height * ratio
+
+        let cellHeight = imageViewHeight + tableView.contentInset.top + tableView.contentInset.bottom
+
+        return cellHeight
+    }
 }
