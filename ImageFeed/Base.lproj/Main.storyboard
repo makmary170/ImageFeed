@@ -76,10 +76,10 @@
                                             <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
                                         </userDefinedRuntimeAttributes>
                                         <connections>
-                                            <outlet property="cellImage" destination="haW-ea-N5z" id="lXX-qc-2nw"/>
                                             <outlet property="dateLabel" destination="mlb-lG-euA" id="Q2F-Zy-8tx"/>
                                             <outlet property="gradientView" destination="Pu9-Mj-NbM" id="oUH-ub-3af"/>
                                             <outlet property="likeButton" destination="xGd-HW-CVh" id="0QK-f4-di4"/>
+                                            <outlet property="photoImageView" destination="haW-ea-N5z" id="lXX-qc-2nw"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>

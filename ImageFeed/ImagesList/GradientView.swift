@@ -9,11 +9,17 @@ import UIKit
 
 final class GradientView: UIView {
 
+    // MARK: - Private Properties
+
     private let gradient = CAGradientLayer()
+
+    // MARK: - Initializers
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
     }
+
+    // MARK: - Methods
 
     override func layoutSubviews() {
         super.layoutSubviews()

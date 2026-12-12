@@ -7,21 +7,32 @@
 
 import UIKit
 
-class ImagesListViewController: UIViewController {
+final class ImagesListViewController: UIViewController {
+
+    // MARK: - IBOutlets
 
     @IBOutlet private var tableView: UITableView!
 
-    private var photosName: [String] = []
+    // MARK: - Private Properties
+
+    private let photoNames: [String] = Array(0..<20).map{ "\($0)"}
+
+    // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tableView.contentInset = UIEdgeInsets(top: 12, left: 0, bottom: 12, right: 0)
 
-        photosName = Array(0..<20).map{ "\($0)"}
+        setupUI()
     }
 
-    private func makeImage(indexPath: IndexPath) -> UIImage? {
-        UIImage(named: photosName[indexPath.row])
+    // MARK: - Private Methods
+
+    private func image(at indexPath: IndexPath) -> UIImage? {
+        UIImage(named: photoNames[indexPath.row])
+    }
+
+    private func setupUI() {
+        tableView.contentInset = UIEdgeInsets(top: 12, left: 0, bottom: 12, right: 0)
     }
 
     private lazy var dateFormatter: DateFormatter = {
@@ -32,38 +43,42 @@ class ImagesListViewController: UIViewController {
     }()
 }
 
+// MARK: - UITableViewDataSource
+
 extension ImagesListViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return photosName.count
+        return photoNames.count
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
 
         let cell = tableView.dequeueReusableCell(withIdentifier: ImagesListCell.reuseIdentifier, for: indexPath)
 
-        guard let imageListCell = cell as? ImagesListCell else {
+        guard let imagesListCell = cell as? ImagesListCell else {
             fatalError("Cell error")
         }
 
-        configCell(for: imageListCell, with: indexPath)
+        configureCell(for: imagesListCell, with: indexPath)
 
-        return imageListCell
+        return imagesListCell
     }
 
-    func configCell(for cell: ImagesListCell, with indexPath: IndexPath) {
+    func configureCell(for cell: ImagesListCell, with indexPath: IndexPath) {
 
-        guard let image = makeImage(indexPath: indexPath) else { return }
+        guard let image = image(at: indexPath) else { return }
 
-        cell.cellImage.image = image
+        cell.photoImageView.image = image
 
         cell.dateLabel.text = dateFormatter.string(from: Date.now)
 
-        let isLikedButton = indexPath.row.isMultiple(of: 2)
-        let likeImage = isLikedButton ? UIImage(named: "Active") : UIImage(named: "No Active")
+        let isLiked = indexPath.row.isMultiple(of: 2)
+        let likeImage = isLiked ? UIImage(named: "Active") : UIImage(named: "No Active")
 
         cell.likeButton.setImage(likeImage, for: .normal)
     }
 }
+
+// MARK: - UITableViewDelegate
 
 extension ImagesListViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -71,18 +86,18 @@ extension ImagesListViewController: UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
 
-        guard let image = makeImage(indexPath: indexPath) else { return 0 }
+        guard let image = image(at: indexPath) else { return 0 }
 
         let imageWidth = image.size.width
 
-        let inserts = UIEdgeInsets(top: 4, left: 16, bottom: 4, right: 16)
+        let insets = UIEdgeInsets(top: 4, left: 16, bottom: 4, right: 16)
 
-        let imageViewWidth = tableView.bounds.width - inserts.left + inserts.right
+        let imageViewWidth = tableView.bounds.width - insets.left - insets.right
         let ratio = imageViewWidth / imageWidth
 
         let imageViewHeight = image.size.height * ratio
 
-        let cellHeight = imageViewHeight + inserts.top + inserts.bottom
+        let cellHeight = imageViewHeight + insets.top + insets.bottom
 
         return cellHeight
     }

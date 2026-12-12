@@ -9,10 +9,14 @@ import UIKit
 
 final class ImagesListCell: UITableViewCell {
 
+    // MARK: - Constants
+
     static let reuseIdentifier = "ImagesListCell"
 
+    // MARK: - IBOutlets
+
     @IBOutlet private weak var gradientView: UIView!
-    @IBOutlet weak var cellImage: UIImageView!
+    @IBOutlet weak var photoImageView: UIImageView!
     @IBOutlet weak var dateLabel: UILabel!
     @IBOutlet weak var likeButton: UIButton!
 }
