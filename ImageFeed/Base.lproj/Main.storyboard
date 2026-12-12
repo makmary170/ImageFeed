@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="zu0-ZX-MMD">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
@@ -105,12 +105,12 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-135.1145038167939" y="93.661971830985919"/>
+            <point key="canvasLocation" x="-1178" y="-11"/>
         </scene>
-        <!--Is Initial View Controller-->
+        <!--ProfileViewController-->
         <scene sceneID="nnl-zi-Mzf">
             <objects>
-                <viewController title="Is Initial View Controller" id="zu0-ZX-MMD" customClass="ProfileViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController title="ProfileViewController" id="zu0-ZX-MMD" userLabel="ProfileViewController" customClass="ProfileViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Ttb-CF-3oL">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -118,26 +118,26 @@
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="top" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="I0b-pE-ulf" userLabel="Profile Vertical Stack">
                                 <rect key="frame" x="15.999999999999986" y="76" width="233.66666666666663" height="153"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Photo" translatesAutoresizingMaskIntoConstraints="NO" id="XYm-Lb-cVP">
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Photo" translatesAutoresizingMaskIntoConstraints="NO" id="XYm-Lb-cVP" userLabel="Profile Photo">
                                         <rect key="frame" x="0.0" y="0.0" width="70" height="70"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="70" id="dcs-Gg-jbG"/>
+                                            <constraint firstAttribute="width" secondItem="XYm-Lb-cVP" secondAttribute="height" multiplier="1:1" id="KqI-cf-oan"/>
                                             <constraint firstAttribute="width" constant="70" id="rTf-zx-1pF"/>
                                         </constraints>
                                     </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Екатерина Новикова" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bLr-9Z-91T">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Екатерина Новикова" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bLr-9Z-91T" userLabel="Person Name">
                                         <rect key="frame" x="0.0" y="78" width="233.66666666666666" height="27.666666666666671"/>
                                         <fontDescription key="fontDescription" name="SFPro-Bold" family="SF Pro" pointSize="23"/>
                                         <color key="textColor" name="YP White (iOS)"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="@ekaterina_nov" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Mzi-1W-YsZ">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="@ekaterina_nov" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Mzi-1W-YsZ" userLabel="Person nick">
                                         <rect key="frame" x="0.0" y="113.66666666666666" width="97" height="15.666666666666657"/>
                                         <fontDescription key="fontDescription" name="SFPro-Regular" family="SF Pro" pointSize="13"/>
                                         <color key="textColor" name="YP Gray (iOS)"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hello, world!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IK8-c8-fj1">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hello, world!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IK8-c8-fj1" userLabel="Person Message">
                                         <rect key="frame" x="0.0" y="137.33333333333334" width="75.666666666666671" height="15.666666666666657"/>
                                         <fontDescription key="fontDescription" name="SFPro-Regular" family="SF Pro" pointSize="13"/>
                                         <color key="textColor" name="YP White (iOS)"/>
@@ -148,11 +148,14 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="yMt-bM-PnP" userLabel="Exit button">
                                 <rect key="frame" x="333" y="89" width="44" height="44"/>
                                 <constraints>
+                                    <constraint firstAttribute="width" secondItem="yMt-bM-PnP" secondAttribute="height" multiplier="1:1" id="1NB-YB-l6y"/>
                                     <constraint firstAttribute="width" constant="44" id="dfL-KL-NqM"/>
-                                    <constraint firstAttribute="height" constant="44" id="vVh-7g-t0v"/>
                                 </constraints>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" image="Exit"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="Exit"/>
+                                <connections>
+                                    <action selector="didTapExitButton:" destination="zu0-ZX-MMD" eventType="touchUpInside" id="VMH-IX-Zcf"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Gal-mp-ZwM"/>
@@ -164,10 +167,17 @@
                             <constraint firstItem="I0b-pE-ulf" firstAttribute="top" secondItem="Ttb-CF-3oL" secondAttribute="top" constant="76" id="fIJ-Sf-YxR"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="exitButton" destination="yMt-bM-PnP" id="Xkt-CA-E8x"/>
+                        <outlet property="personMessage" destination="IK8-c8-fj1" id="83Q-V6-Ia8"/>
+                        <outlet property="personName" destination="bLr-9Z-91T" id="d7T-mf-7Ce"/>
+                        <outlet property="personNickName" destination="Mzi-1W-YsZ" id="NUK-93-cj3"/>
+                        <outlet property="photoPersonImageView" destination="XYm-Lb-cVP" id="eky-yA-YXV"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QuP-uv-P5f" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1176.3358778625955" y="43.661971830985919"/>
+            <point key="canvasLocation" x="-335" y="-11"/>
         </scene>
     </scenes>
     <resources>
