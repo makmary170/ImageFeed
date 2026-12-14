@@ -121,7 +121,7 @@
                     <navigationItem key="navigationItem" id="XNy-Jb-vUK"/>
                     <connections>
                         <outlet property="tableView" destination="bwb-8l-Je0" id="cu9-sA-vc1"/>
-                        <segue destination="3SF-1H-b2G" kind="show" identifier="ShowSingleImage" id="krA-5h-aBC"/>
+                        <segue destination="3SF-1H-b2G" kind="presentation" identifier="ShowSingleImage" id="krA-5h-aBC"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
@@ -204,6 +204,7 @@
         <!--Navigation Controller-->
         <scene sceneID="o7d-Vn-kN9">
             <objects>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="P8v-w0-tCt" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="5ya-jt-Ux6" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="" image="tab_editorial_active" id="2Q0-8U-t4z" userLabel="Tab Bar Item"/>
                     <toolbarItems/>
@@ -221,20 +222,19 @@
                         <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="DVz-Pv-RyZ"/>
                     </connections>
                 </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="P8v-w0-tCt" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-1474.0458015267175" y="-742.25352112676057"/>
         </scene>
         <!--SingleImageView Controller-->
         <scene sceneID="cNT-qc-VZ1">
             <objects>
-                <viewController id="3SF-1H-b2G" userLabel="SingleImageView Controller" customClass="SingleImageViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController modalPresentationStyle="fullScreen" id="3SF-1H-b2G" userLabel="SingleImageView Controller" customClass="SingleImageViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="KlL-vP-wTK">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="3" translatesAutoresizingMaskIntoConstraints="NO" id="kYL-NI-yfm" userLabel="Single Image">
-                                <rect key="frame" x="0.0" y="113" width="339.66666666666674" height="656"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="kYL-NI-yfm" secondAttribute="height" multiplier="131:253" id="ugd-fq-dFD"/>
                                 </constraints>
