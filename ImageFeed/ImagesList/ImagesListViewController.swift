@@ -9,6 +9,12 @@ import UIKit
 
 final class ImagesListViewController: UIViewController {
 
+    // MARK: - Constants
+
+    private enum Constants {
+        static let showSingleImageSegueIdentifier = "ShowSingleImage"
+    }
+
     // MARK: - IBOutlets
 
     @IBOutlet private var tableView: UITableView!
@@ -82,11 +88,11 @@ extension ImagesListViewController: UITableViewDataSource {
 
 extension ImagesListViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        performSegue(withIdentifier: "ShowSingleImage", sender: indexPath)
+        performSegue(withIdentifier: Constants.showSingleImageSegueIdentifier, sender: indexPath)
     }
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if segue.identifier == "ShowSingleImage" {
+        if segue.identifier == Constants.showSingleImageSegueIdentifier {
             guard
                 let viewController = segue.destination as? SingleImageViewController,
                 let indexPath = sender as? IndexPath
