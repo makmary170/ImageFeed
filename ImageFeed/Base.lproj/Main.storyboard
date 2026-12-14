@@ -31,7 +31,7 @@
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="0Ib-Pj-wmp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-2460" y="-233"/>
+            <point key="canvasLocation" x="-2280" y="-290"/>
         </scene>
         <!--ImageList-->
         <scene sceneID="tne-QT-ifu">
@@ -200,31 +200,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QuP-uv-P5f" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1474" y="142"/>
-        </scene>
-        <!--Navigation Controller-->
-        <scene sceneID="o7d-Vn-kN9">
-            <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="5ya-jt-Ux6" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="" image="tab_editorial_active" id="2Q0-8U-t4z" userLabel="Tab Bar Item"/>
-                    <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="k8c-CD-cCW">
-                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                        <color key="tintColor" name="YP White (iOS)"/>
-                        <color key="barTintColor" name="YP White (iOS)"/>
-                        <navigationBarAppearance key="standardAppearance">
-                            <color key="backgroundColor" name="YP Black (iOS)"/>
-                        </navigationBarAppearance>
-                    </navigationBar>
-                    <nil name="viewControllers"/>
-                    <connections>
-                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="DVz-Pv-RyZ"/>
-                    </connections>
-                </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="P8v-w0-tCt" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-1474.0458015267175" y="-742.25352112676057"/>
+            <point key="canvasLocation" x="-547" y="180"/>
         </scene>
         <!--SingleImageView Controller-->
         <scene sceneID="cNT-qc-VZ1">
@@ -263,7 +239,6 @@
                             <constraint firstItem="R7m-fr-9ns" firstAttribute="top" secondItem="2Sj-wb-Ag0" secondAttribute="top" constant="8" id="nNy-3S-wuI"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" id="ukC-j5-Xab"/>
                     <connections>
                         <outlet property="imageView" destination="kYL-NI-yfm" id="YB3-MT-P1Q"/>
                     </connections>
@@ -273,9 +248,6 @@
             <point key="canvasLocation" x="450" y="-742"/>
         </scene>
     </scenes>
-    <inferredMetricsTieBreakers>
-        <segue reference="Tpg-BN-K5B"/>
-    </inferredMetricsTieBreakers>
     <resources>
         <image name="3" width="853" height="1280"/>
         <image name="Backward" width="24" height="24"/>
