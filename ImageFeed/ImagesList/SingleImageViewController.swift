@@ -17,6 +17,12 @@ final class SingleImageViewController: UIViewController {
 
     @IBOutlet weak var imageView: UIImageView!
 
+    // MARK: - IBActions
+
+    @IBAction private func didTapBackButton() {
+        dismiss(animated: true, completion: nil)
+    }
+    
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
