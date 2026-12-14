@@ -8,5 +8,19 @@
 import UIKit
 
 final class SingleImageViewController: UIViewController {
+
+    // MARK: - Properties
+
+    var image: UIImage?
+
+    // MARK: - IBOutlets
+
     @IBOutlet weak var imageView: UIImageView!
+
+    // MARK: - Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        imageView.image = image
+    }
 }
