@@ -137,7 +137,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="top" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="I0b-pE-ulf" userLabel="Profile Vertical Stack">
-                                <rect key="frame" x="15.999999999999986" y="76" width="233.66666666666663" height="153"/>
+                                <rect key="frame" x="16.000000000000014" y="75.999999999999986" width="225.33333333333337" height="151.66666666666663"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Photo" translatesAutoresizingMaskIntoConstraints="NO" id="XYm-Lb-cVP" userLabel="Profile Photo">
                                         <rect key="frame" x="0.0" y="0.0" width="70" height="70"/>
@@ -147,19 +147,19 @@
                                         </constraints>
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Екатерина Новикова" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bLr-9Z-91T" userLabel="Person Name">
-                                        <rect key="frame" x="0.0" y="78" width="233.66666666666666" height="27.666666666666671"/>
+                                        <rect key="frame" x="0.0" y="78" width="225.33333333333334" height="27"/>
                                         <fontDescription key="fontDescription" name="SFPro-Bold" family="SF Pro" pointSize="23"/>
                                         <color key="textColor" name="YP White (iOS)"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="@ekaterina_nov" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Mzi-1W-YsZ" userLabel="Person nick">
-                                        <rect key="frame" x="0.0" y="113.66666666666666" width="97" height="15.666666666666657"/>
+                                        <rect key="frame" x="0.0" y="113" width="91.333333333333329" height="15.333333333333343"/>
                                         <fontDescription key="fontDescription" name="SFPro-Regular" family="SF Pro" pointSize="13"/>
                                         <color key="textColor" name="YP Gray (iOS)"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hello, world!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IK8-c8-fj1" userLabel="Person Message">
-                                        <rect key="frame" x="0.0" y="137.33333333333334" width="75.666666666666671" height="15.666666666666657"/>
+                                        <rect key="frame" x="0.0" y="136.33333333333334" width="72.666666666666671" height="15.333333333333343"/>
                                         <fontDescription key="fontDescription" name="SFPro-Regular" family="SF Pro" pointSize="13"/>
                                         <color key="textColor" name="YP White (iOS)"/>
                                         <nil key="highlightedColor"/>
@@ -234,7 +234,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="3" translatesAutoresizingMaskIntoConstraints="NO" id="kYL-NI-yfm" userLabel="Single Image">
-                                <rect key="frame" x="0.0" y="113" width="393" height="1280"/>
+                                <rect key="frame" x="0.0" y="113" width="339.66666666666674" height="656"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="kYL-NI-yfm" secondAttribute="height" multiplier="131:253" id="ugd-fq-dFD"/>
                                 </constraints>
@@ -244,9 +244,8 @@
                         <color key="backgroundColor" name="YP Black (iOS)"/>
                         <constraints>
                             <constraint firstItem="kYL-NI-yfm" firstAttribute="top" secondItem="KlL-vP-wTK" secondAttribute="topMargin" id="54r-Jo-wDB"/>
+                            <constraint firstItem="kYL-NI-yfm" firstAttribute="leading" secondItem="2Sj-wb-Ag0" secondAttribute="leading" id="BOe-8f-GL8"/>
                             <constraint firstAttribute="bottomMargin" secondItem="kYL-NI-yfm" secondAttribute="bottom" id="Jcn-Ae-454"/>
-                            <constraint firstItem="2Sj-wb-Ag0" firstAttribute="trailing" secondItem="kYL-NI-yfm" secondAttribute="trailing" id="OLe-hb-hiF"/>
-                            <constraint firstItem="kYL-NI-yfm" firstAttribute="leading" secondItem="2Sj-wb-Ag0" secondAttribute="leading" id="jDW-kq-xJK"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="ukC-j5-Xab"/>
