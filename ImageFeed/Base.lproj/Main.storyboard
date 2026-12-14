@@ -100,7 +100,6 @@
                                             <outlet property="gradientView" destination="Pu9-Mj-NbM" id="oUH-ub-3af"/>
                                             <outlet property="likeButton" destination="xGd-HW-CVh" id="0QK-f4-di4"/>
                                             <outlet property="photoImageView" destination="haW-ea-N5z" id="lXX-qc-2nw"/>
-                                            <segue destination="3SF-1H-b2G" kind="show" id="cQM-Yd-Xdj"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>
@@ -122,6 +121,7 @@
                     <navigationItem key="navigationItem" id="XNy-Jb-vUK"/>
                     <connections>
                         <outlet property="tableView" destination="bwb-8l-Je0" id="cu9-sA-vc1"/>
+                        <segue destination="3SF-1H-b2G" kind="show" identifier="ShowSingleImage" id="krA-5h-aBC"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
