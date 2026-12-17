@@ -16,6 +16,7 @@ final class SingleImageViewController: UIViewController {
     // MARK: - IBOutlets
 
     @IBOutlet weak var imageView: UIImageView!
+    @IBOutlet weak var scrollView: UIScrollView!
 
     // MARK: - IBActions
 

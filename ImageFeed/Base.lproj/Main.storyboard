@@ -210,9 +210,17 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="3" translatesAutoresizingMaskIntoConstraints="NO" id="kYL-NI-yfm" userLabel="Single Image">
-                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
-                            </imageView>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="N4O-HV-5Bb">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="3" translatesAutoresizingMaskIntoConstraints="NO" id="kYL-NI-yfm" userLabel="Single Image">
+                                        <rect key="frame" x="20" y="87" width="853" height="1280"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    </imageView>
+                                </subviews>
+                                <viewLayoutGuide key="contentLayoutGuide" id="dBd-LI-g86"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="aSu-Bn-gdq"/>
+                            </scrollView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="R7m-fr-9ns" userLabel="Backward Button">
                                 <rect key="frame" x="8" y="67" width="48" height="48"/>
                                 <constraints>
@@ -229,16 +237,17 @@
                         <viewLayoutGuide key="safeArea" id="2Sj-wb-Ag0"/>
                         <color key="backgroundColor" name="YP Black (iOS)"/>
                         <constraints>
-                            <constraint firstItem="kYL-NI-yfm" firstAttribute="top" secondItem="KlL-vP-wTK" secondAttribute="topMargin" id="54r-Jo-wDB"/>
                             <constraint firstItem="R7m-fr-9ns" firstAttribute="leading" secondItem="2Sj-wb-Ag0" secondAttribute="leading" constant="8" id="9bJ-uS-QWa"/>
-                            <constraint firstItem="kYL-NI-yfm" firstAttribute="leading" secondItem="KlL-vP-wTK" secondAttribute="leading" id="BOe-8f-GL8"/>
-                            <constraint firstAttribute="bottomMargin" secondItem="kYL-NI-yfm" secondAttribute="bottom" id="Jcn-Ae-454"/>
-                            <constraint firstItem="kYL-NI-yfm" firstAttribute="trailing" secondItem="KlL-vP-wTK" secondAttribute="trailing" id="kBD-16-QG4"/>
+                            <constraint firstItem="2Sj-wb-Ag0" firstAttribute="trailing" secondItem="N4O-HV-5Bb" secondAttribute="trailing" id="Dta-EW-ZYT"/>
+                            <constraint firstItem="2Sj-wb-Ag0" firstAttribute="bottom" secondItem="N4O-HV-5Bb" secondAttribute="bottom" id="dhm-L8-BTO"/>
+                            <constraint firstItem="N4O-HV-5Bb" firstAttribute="leading" secondItem="2Sj-wb-Ag0" secondAttribute="leading" id="g63-dI-a8t"/>
                             <constraint firstItem="R7m-fr-9ns" firstAttribute="top" secondItem="2Sj-wb-Ag0" secondAttribute="top" constant="8" id="nNy-3S-wuI"/>
+                            <constraint firstItem="N4O-HV-5Bb" firstAttribute="top" secondItem="2Sj-wb-Ag0" secondAttribute="top" id="vJx-7f-tGV"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="imageView" destination="kYL-NI-yfm" id="YB3-MT-P1Q"/>
+                        <outlet property="scrollView" destination="N4O-HV-5Bb" id="FJK-nJ-jty"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="q9W-k9-kmw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
