@@ -42,6 +42,34 @@ final class SingleImageViewController: UIViewController {
 
         imageView.image = image
         imageView.frame.size = image.size
+
+        let scale = countScale()
+        scrollView.setZoomScale(scale, animated: false)
+        scrollView.layoutIfNeeded()
+
+        let newContentSize = scrollView.contentSize
+    }
+
+    private func countScale() -> CGFloat {
+        guard let image else { return 0 }
+
+        let imageWidth = image.size.width
+        let imageHeight  = image.size.height
+
+        scrollView.layoutIfNeeded()
+
+        let scrollViewWidth = scrollView.bounds.width
+        let scrollViewHeight = scrollView.bounds.height
+
+        let widthScale = scrollViewWidth / imageWidth
+        let heightScale = scrollViewHeight / imageHeight
+
+        let theoreticalScale = min(widthScale, heightScale)
+
+        let minZoomScale = scrollView.minimumZoomScale
+        let maxZoomScale = scrollView.maximumZoomScale
+
+        return min(maxZoomScale, max(minZoomScale, theoreticalScale))
     }
 }
 
@@ -50,3 +78,4 @@ extension SingleImageViewController: UIScrollViewDelegate {
         imageView
     }
 }
+
