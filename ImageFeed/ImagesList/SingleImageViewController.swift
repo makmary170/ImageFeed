@@ -22,11 +22,15 @@ final class SingleImageViewController: UIViewController {
 
     @IBOutlet private weak var imageView: UIImageView!
     @IBOutlet private weak var scrollView: UIScrollView!
+    @IBOutlet private weak var sharingButton: UIButton!
 
     // MARK: - IBActions
 
     @IBAction private func didTapBackButton() {
         dismiss(animated: true, completion: nil)
+    }
+
+    @IBAction private func didTapShareButton() {
     }
     
     // MARK: - Lifecycle

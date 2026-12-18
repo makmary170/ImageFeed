@@ -210,6 +210,18 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XdT-BW-Yrp" userLabel="Sharing Button">
+                                <rect key="frame" x="171.66666666666666" y="751" width="50" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="XdT-BW-Yrp" secondAttribute="height" multiplier="1:1" id="Jen-Et-nPZ"/>
+                                    <constraint firstAttribute="width" constant="50" id="q8M-Rk-cRq"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="Sharing"/>
+                                <connections>
+                                    <action selector="didTapShareButton" destination="3SF-1H-b2G" eventType="touchUpInside" id="8Je-rv-7xJ"/>
+                                </connections>
+                            </button>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="N4O-HV-5Bb">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                                 <subviews>
@@ -242,20 +254,23 @@
                         <constraints>
                             <constraint firstItem="R7m-fr-9ns" firstAttribute="leading" secondItem="2Sj-wb-Ag0" secondAttribute="leading" constant="8" id="9bJ-uS-QWa"/>
                             <constraint firstItem="2Sj-wb-Ag0" firstAttribute="trailing" secondItem="N4O-HV-5Bb" secondAttribute="trailing" id="Dta-EW-ZYT"/>
+                            <constraint firstItem="XdT-BW-Yrp" firstAttribute="centerX" secondItem="KlL-vP-wTK" secondAttribute="centerX" id="NBF-U0-zHx"/>
                             <constraint firstAttribute="bottom" secondItem="N4O-HV-5Bb" secondAttribute="bottom" id="dhm-L8-BTO"/>
                             <constraint firstItem="N4O-HV-5Bb" firstAttribute="leading" secondItem="2Sj-wb-Ag0" secondAttribute="leading" id="g63-dI-a8t"/>
                             <constraint firstItem="R7m-fr-9ns" firstAttribute="top" secondItem="2Sj-wb-Ag0" secondAttribute="top" constant="8" id="nNy-3S-wuI"/>
+                            <constraint firstItem="2Sj-wb-Ag0" firstAttribute="bottom" secondItem="XdT-BW-Yrp" secondAttribute="bottom" constant="17" id="q2q-Fb-h4U"/>
                             <constraint firstItem="N4O-HV-5Bb" firstAttribute="top" secondItem="KlL-vP-wTK" secondAttribute="top" id="vJx-7f-tGV"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="imageView" destination="kYL-NI-yfm" id="YB3-MT-P1Q"/>
                         <outlet property="scrollView" destination="N4O-HV-5Bb" id="FJK-nJ-jty"/>
+                        <outlet property="sharingButton" destination="XdT-BW-Yrp" id="JGR-gd-ZXm"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="q9W-k9-kmw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="450" y="-742"/>
+            <point key="canvasLocation" x="449.61832061068702" y="-742.25352112676057"/>
         </scene>
     </scenes>
     <resources>
@@ -264,6 +279,7 @@
         <image name="Exit" width="44" height="44"/>
         <image name="No Active" width="44" height="44"/>
         <image name="Photo" width="70" height="70"/>
+        <image name="Sharing" width="50" height="50"/>
         <image name="tab_editorial_active" width="30" height="30"/>
         <image name="tab_profile_active" width="30" height="30"/>
         <namedColor name="YP Black (iOS)">
