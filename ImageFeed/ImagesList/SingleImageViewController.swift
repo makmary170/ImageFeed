@@ -22,7 +22,6 @@ final class SingleImageViewController: UIViewController {
 
     @IBOutlet private weak var imageView: UIImageView!
     @IBOutlet private weak var scrollView: UIScrollView!
-    @IBOutlet private weak var sharingButton: UIButton!
 
     // MARK: - IBActions
 
@@ -31,6 +30,9 @@ final class SingleImageViewController: UIViewController {
     }
 
     @IBAction private func didTapShareButton() {
+        let shareVC: UIActivityViewController = UIActivityViewController(activityItems: [setImage()], applicationActivities: nil)
+
+        present(shareVC, animated: true)
     }
     
     // MARK: - Lifecycle

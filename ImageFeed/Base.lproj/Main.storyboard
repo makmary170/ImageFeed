@@ -210,18 +210,6 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XdT-BW-Yrp" userLabel="Sharing Button">
-                                <rect key="frame" x="171.66666666666666" y="751" width="50" height="50"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" secondItem="XdT-BW-Yrp" secondAttribute="height" multiplier="1:1" id="Jen-Et-nPZ"/>
-                                    <constraint firstAttribute="width" constant="50" id="q8M-Rk-cRq"/>
-                                </constraints>
-                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                <state key="normal" image="Sharing"/>
-                                <connections>
-                                    <action selector="didTapShareButton" destination="3SF-1H-b2G" eventType="touchUpInside" id="8Je-rv-7xJ"/>
-                                </connections>
-                            </button>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="N4O-HV-5Bb">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                                 <subviews>
@@ -236,6 +224,18 @@
                                     <outlet property="delegate" destination="3SF-1H-b2G" id="6sj-CL-e1R"/>
                                 </connections>
                             </scrollView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XdT-BW-Yrp" userLabel="Sharing Button">
+                                <rect key="frame" x="171.66666666666666" y="751" width="50" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="XdT-BW-Yrp" secondAttribute="height" multiplier="1:1" id="Jen-Et-nPZ"/>
+                                    <constraint firstAttribute="width" constant="50" id="q8M-Rk-cRq"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="Sharing"/>
+                                <connections>
+                                    <action selector="didTapShareButton" destination="3SF-1H-b2G" eventType="touchUpInside" id="8Je-rv-7xJ"/>
+                                </connections>
+                            </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="R7m-fr-9ns" userLabel="Backward Button">
                                 <rect key="frame" x="8" y="67" width="48" height="48"/>
                                 <constraints>
@@ -265,7 +265,6 @@
                     <connections>
                         <outlet property="imageView" destination="kYL-NI-yfm" id="YB3-MT-P1Q"/>
                         <outlet property="scrollView" destination="N4O-HV-5Bb" id="FJK-nJ-jty"/>
-                        <outlet property="sharingButton" destination="XdT-BW-Yrp" id="JGR-gd-ZXm"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="q9W-k9-kmw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
