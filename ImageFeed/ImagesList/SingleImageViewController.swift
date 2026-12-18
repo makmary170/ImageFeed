@@ -14,17 +14,14 @@ final class SingleImageViewController: UIViewController {
     var image: UIImage? {
         didSet {
             guard isViewLoaded else { return }
-            imageView.image = image
-
-            guard let image else { return }
-            rescaleAndCenterImageInScrollView(image: image)
+            rescaleAndCenterImageInScrollView(image: setImage())
         }
     }
 
     // MARK: - IBOutlets
 
-    @IBOutlet weak var imageView: UIImageView!
-    @IBOutlet weak var scrollView: UIScrollView!
+    @IBOutlet private weak var imageView: UIImageView!
+    @IBOutlet private weak var scrollView: UIScrollView!
 
     // MARK: - IBActions
 
@@ -42,16 +39,18 @@ final class SingleImageViewController: UIViewController {
 
     // MARK: - Private Methods
 
+    private func setImage() -> UIImage {
+        guard let image else { return UIImage() }
+        imageView.image = image
+        return image
+    }
+
     private func setupUI() {
         scrollView.minimumZoomScale = 0.1
         scrollView.maximumZoomScale = 1.25
 
-        guard let image else { return }
-
-        imageView.image = image
-        imageView.frame.size = image.size
-
-        rescaleAndCenterImageInScrollView(image: image)
+        imageView.frame.size = setImage().size
+        rescaleAndCenterImageInScrollView(image: setImage())
     }
 
     private func rescaleAndCenterImageInScrollView(image: UIImage) {
