@@ -59,6 +59,16 @@ final class SingleImageViewController: UIViewController {
         rescaleAndCenterImageInScrollView(image: setImage())
     }
 
+
+    private func countInsets() -> CGPoint {
+        let scrollViewContent = scrollView.contentSize
+        let visibleRectSize = scrollView.bounds.size
+
+        let x = (scrollViewContent.width - visibleRectSize.width) / 2
+        let y = (scrollViewContent.height - visibleRectSize.height) / 2
+        return CGPoint(x: x, y: y)
+    }
+
     private func rescaleAndCenterImageInScrollView(image: UIImage) {
         let minZoomScale = scrollView.minimumZoomScale
         let maxZoomScale = scrollView.maximumZoomScale
@@ -75,18 +85,26 @@ final class SingleImageViewController: UIViewController {
         scrollView.setZoomScale(scale, animated: false)
         scrollView.layoutIfNeeded()
 
-        let newContentSize = scrollView.contentSize
-
-        let x = (newContentSize.width - visibleRectSize.width) / 2
-        let y = (newContentSize.height - visibleRectSize.height) / 2
-
-        scrollView.setContentOffset(CGPoint(x: x, y: y), animated: false)
+        scrollView.setContentOffset(countInsets(), animated: false)
     }
 }
 
 extension SingleImageViewController: UIScrollViewDelegate {
     func viewForZooming(in scrollView: UIScrollView) -> UIView? {
         imageView
+    }
+
+    func scrollViewDidEndZooming(_ scrollView: UIScrollView, with view: UIView?, atScale scale: CGFloat) {
+
+        let hInset = countInsets().x
+        let vInset = countInsets().y
+
+        let positiveHInset = max(-hInset, 0) // если зумим, а потом уменьшаем, то 0
+        let positiveVInset = max(-vInset, 0)
+
+        let insets = UIEdgeInsets(top: positiveVInset, left: positiveHInset, bottom: positiveVInset, right: positiveHInset)
+
+        scrollView.contentInset = insets
     }
 }
 
