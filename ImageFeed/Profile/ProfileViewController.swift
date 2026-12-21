@@ -71,8 +71,8 @@ final class ProfileViewController: UIViewController {
             personPhotoImageView.heightAnchor.constraint(equalToConstant: 70),
 
             exitButtonView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
-            exitButtonView.centerYAnchor.constraint(equalTo: personPhotoImageView.centerYAnchor)
-            ])
+            exitButtonView.centerYAnchor.constraint(equalTo: personPhotoImageView.centerYAnchor),
+        ])
     }
 
     private func textlabel(text: String, color: UIColor, font: UIFont?) -> UILabel {

@@ -104,7 +104,8 @@ extension SingleImageViewController: UIScrollViewDelegate {
         let hPadding = point.x
         let vPadding = point.y
 
-        let positiveHInset = max(-hPadding , 0) // если зумим, а потом уменьшаем, то 0
+        // если изображение больше экрана (т.е при зуме),то отступы не нужны
+        let positiveHInset = max(-hPadding, 0)
         let positiveVInset = max(-vPadding, 0)
 
         let insets = UIEdgeInsets(top: positiveVInset, left: positiveHInset, bottom: positiveVInset, right: positiveHInset)
