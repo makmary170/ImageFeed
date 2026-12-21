@@ -9,8 +9,16 @@ import UIKit
 
 final class ProfileViewController: UIViewController {
 
+    // MARK: - Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
+        setUpConstraints()
+    }
+
+    // MARK: - Private methods
+
+    private func setUpConstraints() {
 
         let personImage = UIImage(named: "Photo")
         let photoPersonImageView = UIImageView(image: personImage)
@@ -19,22 +27,13 @@ final class ProfileViewController: UIViewController {
         photoPersonImageView.heightAnchor.constraint(equalToConstant: 70).isActive = true
 
         let personName = UILabel()
-        personName.text = "Екатерина Новикова"
-        personName.textColor = .ypWhiteIOS
-        personName.font = UIFont(name: "SF Pro Bold", size: 23)
-        personName.translatesAutoresizingMaskIntoConstraints = false
+        setUpLabel(for: personName, text: "Екатерина Новикова", color: .ypWhiteIOS, fontName: "SF Pro Bold", fontSize: 23)
 
         let personNickName = UILabel()
-        personNickName.text = "@ekaterina_nov"
-        personNickName.textColor = .ypGrayIOS
-        personNickName.font = UIFont(name: "SF Pro Regular", size: 13)
-        personNickName.translatesAutoresizingMaskIntoConstraints = false
+        setUpLabel(for: personNickName, text: "@ekaterina_nov", color: .ypGrayIOS, fontName: "SF Pro Regular", fontSize: 13)
 
         let personMessage = UILabel()
-        personMessage.text = "Hello, world!"
-        personMessage.textColor = .ypWhiteIOS
-        personMessage.font = UIFont(name: "SF Pro Regular", size: 13)
-        personMessage.translatesAutoresizingMaskIntoConstraints = false
+        setUpLabel(for: personMessage, text: "Hello, world!", color: .ypWhiteIOS, fontName: "SF Pro Regular", fontSize: 13)
 
         let vStack = UIStackView(arrangedSubviews: [photoPersonImageView, personName, personNickName, personMessage])
         vStack.axis = .vertical
@@ -56,5 +55,14 @@ final class ProfileViewController: UIViewController {
 
         exitButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16).isActive = true
         exitButton.centerYAnchor.constraint(equalTo: photoPersonImageView.centerYAnchor).isActive = true
+
+    }
+
+    private func setUpLabel(for label: UILabel, text: String, color: UIColor, fontName: String, fontSize: CGFloat) {
+
+        label.text = text
+        label.textColor = color
+        label.font = UIFont(name: fontName, size: fontSize)
+        label.translatesAutoresizingMaskIntoConstraints = false
     }
 }
