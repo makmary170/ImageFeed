@@ -9,60 +9,85 @@ import UIKit
 
 final class ProfileViewController: UIViewController {
 
-    // MARK: - Lifecycle
+    // MARK: - Private properties
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        setUpConstraints()
-    }
-
-    // MARK: - Private methods
-
-    private func setUpConstraints() {
-
+    private lazy var personPhotoImageView: UIImageView = {
         let personImage = UIImage(named: "Photo")
-        let photoPersonImageView = UIImageView(image: personImage)
-        photoPersonImageView.translatesAutoresizingMaskIntoConstraints = false
-        photoPersonImageView.widthAnchor.constraint(equalToConstant: 70).isActive = true
-        photoPersonImageView.heightAnchor.constraint(equalToConstant: 70).isActive = true
+        let personImageView = UIImageView(image: personImage)
+        personImageView.translatesAutoresizingMaskIntoConstraints = false
+        return personImageView
+    }()
 
-        let personName = UILabel()
-        setUpLabel(for: personName, text: "Екатерина Новикова", color: .ypWhiteIOS, fontName: "SF Pro Bold", fontSize: 23)
+    private lazy var vStackProfileView: UIStackView = {
 
-        let personNickName = UILabel()
-        setUpLabel(for: personNickName, text: "@ekaterina_nov", color: .ypGrayIOS, fontName: "SF Pro Regular", fontSize: 13)
+        let personNameLabelView = textlabel(
+            text: "Екатерина Новикова",
+            color: .ypWhiteIOS,
+            font: UIFont(name: "SF Pro Bold", size: 23)
+        )
+        let personNicknameLabelView = textlabel(
+            text:  "@ekaterina_nov",
+            color: .ypGrayIOS,
+            font: UIFont(name: "SF Pro Regular", size: 13)
+        )
 
-        let personMessage = UILabel()
-        setUpLabel(for: personMessage, text: "Hello, world!", color: .ypWhiteIOS, fontName: "SF Pro Regular", fontSize: 13)
+        let personMessageLabelView = textlabel(
+            text: "Hello, world!",
+            color: .ypWhiteIOS,
+            font: UIFont(name: "SF Pro Regular", size: 13)
+        )
 
-        let vStack = UIStackView(arrangedSubviews: [photoPersonImageView, personName, personNickName, personMessage])
+        let vStack = UIStackView(arrangedSubviews: [personPhotoImageView, personNameLabelView, personNicknameLabelView, personMessageLabelView])
+
+        vStack.translatesAutoresizingMaskIntoConstraints  = false
         vStack.axis = .vertical
         vStack.alignment = .leading
         vStack.spacing = 8
 
-        view.addSubview(vStack)
+        return vStack
 
-        vStack.translatesAutoresizingMaskIntoConstraints = false
-        vStack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16).isActive = true
-        vStack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 32).isActive = true
+    }()
 
-        let exitButton = UIButton()
+    private lazy var exitButtonView: UIButton = {
+        let exitButton = UIButton(type: .custom)
         let buttonImage = UIImage(named: "Exit")
         exitButton.setImage(buttonImage, for: .normal)
-
         exitButton.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(exitButton)
+        return exitButton
+    }()
 
-        exitButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16).isActive = true
-        exitButton.centerYAnchor.constraint(equalTo: photoPersonImageView.centerYAnchor).isActive = true
+    // MARK: - Private methods
 
+    private func setUpUI() {
+        view.backgroundColor = .ypBlackIOS
+        view.addSubview(vStackProfileView)
+        view.addSubview(exitButtonView)
+
+        NSLayoutConstraint.activate([
+            vStackProfileView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
+            vStackProfileView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 32),
+
+            personPhotoImageView.widthAnchor.constraint(equalToConstant: 70),
+            personPhotoImageView.heightAnchor.constraint(equalToConstant: 70),
+
+            exitButtonView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
+            exitButtonView.centerYAnchor.constraint(equalTo: personPhotoImageView.centerYAnchor)
+            ])
     }
 
-    private func setUpLabel(for label: UILabel, text: String, color: UIColor, fontName: String, fontSize: CGFloat) {
-
+    private func textlabel(text: String, color: UIColor, font: UIFont?) -> UILabel {
+        let label = UILabel()
         label.text = text
         label.textColor = color
-        label.font = UIFont(name: fontName, size: fontSize)
+        label.font = font
         label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }
+
+    // MARK: - Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setUpUI()
     }
 }

@@ -14,8 +14,57 @@ final class SingleImageViewController: UIViewController {
     var image: UIImage? {
         didSet {
             guard isViewLoaded else { return }
-            rescaleAndCenterImageInScrollView(image: setImage())
+            setImageToImageView()
+            rescaleAndCenterImageInScrollView()
         }
+    }
+
+    // MARK: - Private Methods
+
+    private func setImageToImageView() {
+
+        guard let image else { return }
+        imageView.image = image
+        imageView.frame.size = image.size
+
+    }
+
+    private func setupUI() {
+        scrollView.minimumZoomScale = 0.1
+        scrollView.maximumZoomScale = 1.25
+
+        setImageToImageView()
+        rescaleAndCenterImageInScrollView()
+    }
+
+    private func calculateInsets() -> CGPoint {
+        let scrollViewContent = scrollView.contentSize
+        let visibleRectSize = scrollView.bounds.size
+
+        let x = (scrollViewContent.width - visibleRectSize.width) / 2
+        let y = (scrollViewContent.height - visibleRectSize.height) / 2
+        return CGPoint(x: x, y: y)
+    }
+
+    private func rescaleAndCenterImageInScrollView() {
+        let minZoomScale = scrollView.minimumZoomScale
+        let maxZoomScale = scrollView.maximumZoomScale
+
+        view.layoutIfNeeded()
+
+        let visibleRectSize = scrollView.bounds.size
+
+        guard let image else { return }
+        let imageSize = image.size
+
+        let hScale = visibleRectSize.width / imageSize.width
+        let vScale = visibleRectSize.height / imageSize.height
+        let scale = min(maxZoomScale, max(minZoomScale, min(hScale, vScale)))
+
+        scrollView.setZoomScale(scale, animated: false)
+        scrollView.layoutIfNeeded()
+
+        scrollView.setContentOffset(calculateInsets(), animated: false)
     }
 
     // MARK: - IBOutlets
@@ -30,62 +79,17 @@ final class SingleImageViewController: UIViewController {
     }
 
     @IBAction private func didTapShareButton() {
-        let shareVC: UIActivityViewController = UIActivityViewController(activityItems: [setImage()], applicationActivities: nil)
+        guard let image else { return }
+        let shareVC: UIActivityViewController = UIActivityViewController(activityItems: [image], applicationActivities: nil)
 
         present(shareVC, animated: true)
     }
-    
+
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
         setupUI()
-    }
-
-    // MARK: - Private Methods
-
-    private func setImage() -> UIImage {
-        guard let image else { return UIImage() }
-        imageView.image = image
-        return image
-    }
-
-    private func setupUI() {
-        scrollView.minimumZoomScale = 0.1
-        scrollView.maximumZoomScale = 1.25
-
-        imageView.frame.size = setImage().size
-        rescaleAndCenterImageInScrollView(image: setImage())
-    }
-
-
-    private func countInsets() -> CGPoint {
-        let scrollViewContent = scrollView.contentSize
-        let visibleRectSize = scrollView.bounds.size
-
-        let x = (scrollViewContent.width - visibleRectSize.width) / 2
-        let y = (scrollViewContent.height - visibleRectSize.height) / 2
-        return CGPoint(x: x, y: y)
-    }
-
-    private func rescaleAndCenterImageInScrollView(image: UIImage) {
-        let minZoomScale = scrollView.minimumZoomScale
-        let maxZoomScale = scrollView.maximumZoomScale
-
-        view.layoutIfNeeded()
-
-        let visibleRectSize = scrollView.bounds.size
-        let imageSize = image.size
-
-        let hScale = visibleRectSize.width / imageSize.width
-        let vScale = visibleRectSize.height / imageSize.height
-        let scale = min(maxZoomScale, max(minZoomScale, min(hScale, vScale)))
-
-        scrollView.setZoomScale(scale, animated: false)
-        scrollView.layoutIfNeeded()
-
-        scrollView.setContentOffset(countInsets(), animated: false)
     }
 }
 
@@ -96,11 +100,12 @@ extension SingleImageViewController: UIScrollViewDelegate {
 
     func scrollViewDidEndZooming(_ scrollView: UIScrollView, with view: UIView?, atScale scale: CGFloat) {
 
-        let hInset = countInsets().x
-        let vInset = countInsets().y
+        let point = calculateInsets()
+        let hPadding = point.x
+        let vPadding = point.y
 
-        let positiveHInset = max(-hInset, 0) // если зумим, а потом уменьшаем, то 0
-        let positiveVInset = max(-vInset, 0)
+        let positiveHInset = max(-hPadding , 0) // если зумим, а потом уменьшаем, то 0
+        let positiveVInset = max(-vPadding, 0)
 
         let insets = UIEdgeInsets(top: positiveVInset, left: positiveHInset, bottom: positiveVInset, right: positiveHInset)
 

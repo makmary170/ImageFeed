@@ -15,21 +15,9 @@ final class ImagesListViewController: UIViewController {
         static let showSingleImageSegueIdentifier = "ShowSingleImage"
     }
 
-    // MARK: - IBOutlets
-
-    @IBOutlet private var tableView: UITableView!
-
     // MARK: - Private Properties
 
     private let photoNames: [String] = Array(0..<20).map{ "\($0)"}
-
-    // MARK: - Lifecycle
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-
-        setupUI()
-    }
 
     // MARK: - Private Methods
 
@@ -39,6 +27,19 @@ final class ImagesListViewController: UIViewController {
 
     private func setupUI() {
         tableView.contentInset = UIEdgeInsets(top: 12, left: 0, bottom: 12, right: 0)
+    }
+
+    // MARK: - IBOutlets
+
+    @IBOutlet private var tableView: UITableView!
+
+
+    // MARK: - Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        setupUI()
     }
 
     private lazy var dateFormatter: DateFormatter = {

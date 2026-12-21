@@ -136,7 +136,6 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <viewLayoutGuide key="safeArea" id="Gal-mp-ZwM"/>
-                        <color key="backgroundColor" name="YP Black (iOS)"/>
                     </view>
                     <tabBarItem key="tabBarItem" title="" image="tab_profile_active" id="lQv-2L-XFl" userLabel="Tab Bar Item"/>
                 </viewController>
