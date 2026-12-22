@@ -9,6 +9,24 @@ import UIKit
 
 final class SingleImageViewController: UIViewController {
 
+    // MARK: - IBOutlets
+
+    @IBOutlet private weak var imageView: UIImageView!
+    @IBOutlet private weak var scrollView: UIScrollView!
+
+    // MARK: - IBActions
+
+    @IBAction private func didTapBackButton() {
+        dismiss(animated: true, completion: nil)
+    }
+
+    @IBAction private func didTapShareButton() {
+        guard let image else { return }
+        let shareVC: UIActivityViewController = UIActivityViewController(activityItems: [image], applicationActivities: nil)
+
+        present(shareVC, animated: true)
+    }
+
     // MARK: - Properties
 
     var image: UIImage? {
@@ -17,6 +35,13 @@ final class SingleImageViewController: UIViewController {
             setImageToImageView()
             rescaleAndCenterImageInScrollView()
         }
+    }
+
+    // MARK: - Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
     }
 
     // MARK: - Private Methods
@@ -59,39 +84,19 @@ final class SingleImageViewController: UIViewController {
 
         let hScale = visibleRectSize.width / imageSize.width
         let vScale = visibleRectSize.height / imageSize.height
-        let scale = min(maxZoomScale, max(minZoomScale, min(hScale, vScale)))
+        let fitScale = min(hScale, vScale)
+
+        // увеличиваем масштаб начального изображения (10 %), подсказываем, что можно скроллить
+        let scale = min(maxZoomScale, max(minZoomScale, fitScale * 1,1))
 
         scrollView.setZoomScale(scale, animated: false)
         scrollView.layoutIfNeeded()
 
         scrollView.setContentOffset(calculateInsets(), animated: false)
     }
-
-    // MARK: - IBOutlets
-
-    @IBOutlet private weak var imageView: UIImageView!
-    @IBOutlet private weak var scrollView: UIScrollView!
-
-    // MARK: - IBActions
-
-    @IBAction private func didTapBackButton() {
-        dismiss(animated: true, completion: nil)
-    }
-
-    @IBAction private func didTapShareButton() {
-        guard let image else { return }
-        let shareVC: UIActivityViewController = UIActivityViewController(activityItems: [image], applicationActivities: nil)
-
-        present(shareVC, animated: true)
-    }
-
-    // MARK: - Lifecycle
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        setupUI()
-    }
 }
+
+// MARK: - UIScrollViewDelegate
 
 extension SingleImageViewController: UIScrollViewDelegate {
     func viewForZooming(in scrollView: UIScrollView) -> UIView? {

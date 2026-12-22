@@ -56,6 +56,13 @@ final class ProfileViewController: UIViewController {
         return exitButton
     }()
 
+    // MARK: - Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setUpUI()
+    }
+
     // MARK: - Private methods
 
     private func setUpUI() {
@@ -82,12 +89,5 @@ final class ProfileViewController: UIViewController {
         label.font = font
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
-    }
-
-    // MARK: - Lifecycle
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        setUpUI()
     }
 }
