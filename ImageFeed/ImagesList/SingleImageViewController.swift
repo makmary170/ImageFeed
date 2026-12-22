@@ -14,19 +14,6 @@ final class SingleImageViewController: UIViewController {
     @IBOutlet private weak var imageView: UIImageView!
     @IBOutlet private weak var scrollView: UIScrollView!
 
-    // MARK: - IBActions
-
-    @IBAction private func didTapBackButton() {
-        dismiss(animated: true, completion: nil)
-    }
-
-    @IBAction private func didTapShareButton() {
-        guard let image else { return }
-        let shareVC: UIActivityViewController = UIActivityViewController(activityItems: [image], applicationActivities: nil)
-
-        present(shareVC, animated: true)
-    }
-
     // MARK: - Properties
 
     var image: UIImage? {
@@ -42,6 +29,19 @@ final class SingleImageViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+    }
+
+    // MARK: - IBActions
+
+    @IBAction private func didTapBackButton() {
+        dismiss(animated: true, completion: nil)
+    }
+
+    @IBAction private func didTapShareButton() {
+        guard let image else { return }
+        let shareVC: UIActivityViewController = UIActivityViewController(activityItems: [image], applicationActivities: nil)
+
+        present(shareVC, animated: true)
     }
 
     // MARK: - Private Methods
@@ -86,7 +86,7 @@ final class SingleImageViewController: UIViewController {
         let vScale = visibleRectSize.height / imageSize.height
         let fitScale = min(hScale, vScale)
 
-        // увеличиваем масштаб начального изображения (10 %), подсказываем, что можно скроллить
+        // увеличиваем масштаб начального изображения (10%) для подсказки, что можно скроллить
         let scale = min(maxZoomScale, max(minZoomScale, fitScale * 1,1))
 
         scrollView.setZoomScale(scale, animated: false)
