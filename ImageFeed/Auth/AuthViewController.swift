@@ -10,6 +10,7 @@ import UIKit
 final class AuthViewController: UIViewController {
 
     // MARK: - IBOutlets
+
     @IBOutlet private weak var loginButton: UIButton!
 
     // MARK: - Private properties

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25509" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Xi6-SF-YvG">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25509" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="11k-oO-KgX">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25507"/>
@@ -32,7 +32,7 @@
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="0Ib-Pj-wmp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-2280" y="-290"/>
+            <point key="canvasLocation" x="-1353.4351145038167" y="-290.14084507042253"/>
         </scene>
         <!--ImageList-->
         <scene sceneID="tne-QT-ifu">
@@ -128,7 +128,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-547.32824427480909" y="-742.25352112676057"/>
+            <point key="canvasLocation" x="379.38931297709922" y="-742.25352112676057"/>
         </scene>
         <!--ProfileView Controller-->
         <scene sceneID="nnl-zi-Mzf">
@@ -143,7 +143,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QuP-uv-P5f" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-547" y="180"/>
+            <point key="canvasLocation" x="379.38931297709922" y="179.57746478873241"/>
         </scene>
         <!--SingleImageView Controller-->
         <scene sceneID="cNT-qc-VZ1">
@@ -212,7 +212,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="q9W-k9-kmw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="449.61832061068702" y="-742.25352112676057"/>
+            <point key="canvasLocation" x="1376.3358778625955" y="-742.25352112676057"/>
         </scene>
         <!--AuthView Controller-->
         <scene sceneID="sv1-kS-MRj">
@@ -235,13 +235,32 @@
                         <viewLayoutGuide key="safeArea" id="kIq-lk-POR"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <navigationItem key="navigationItem" id="yH1-ix-JIC"/>
                     <connections>
                         <outlet property="loginButton" destination="IaG-yy-LCv" id="ECJ-jj-mYC"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="5Fs-sf-Woh" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-4156" y="-156"/>
+            <point key="canvasLocation" x="-3229.770992366412" y="-156.33802816901408"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="jqr-0h-Ivv">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="11k-oO-KgX" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="tuE-2h-bWt">
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Xi6-SF-YvG" kind="relationship" relationship="rootViewController" id="eut-EY-zaT"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ib6-w7-oHl" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-4156.4885496183206" y="-156.33802816901408"/>
         </scene>
     </scenes>
     <resources>
