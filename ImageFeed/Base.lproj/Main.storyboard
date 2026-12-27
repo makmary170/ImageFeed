@@ -230,6 +230,9 @@
                                 <state key="normal" title="Войти">
                                     <color key="titleColor" name="YP Black (iOS)"/>
                                 </state>
+                                <connections>
+                                    <segue destination="JxT-fD-7qP" kind="show" identifier="ShowWebView" id="jRc-Er-3nq"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="kIq-lk-POR"/>
@@ -261,6 +264,22 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ib6-w7-oHl" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-4156.4885496183206" y="-156.33802816901408"/>
+        </scene>
+        <!--WebView ViewController-->
+        <scene sceneID="fOh-Zl-Xry">
+            <objects>
+                <viewController storyboardIdentifier="WebViewViewController" id="JxT-fD-7qP" userLabel="WebView ViewController" customClass="WebViewViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="9nc-mG-ugl">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="aX9-Ut-bjX"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="du9-Fh-pPt"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="oOK-D2-y9o" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-2428" y="-156"/>
         </scene>
     </scenes>
     <resources>
