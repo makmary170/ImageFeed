@@ -9,6 +9,12 @@ import UIKit
 
 final class AuthViewController: UIViewController {
 
+    // MARK: - Constants
+
+    enum Constants {
+        static let showWebViewSegueIdentifier = "ShowWebView"
+    }
+
     // MARK: - IBOutlets
 
     @IBOutlet private weak var loginButton: UIButton!
@@ -39,7 +45,18 @@ final class AuthViewController: UIViewController {
 
     // MARK: - Private methods
 
+    private func configureBackButton() {
+
+        let navBackImage = UIImage(named: "nav_back_button")
+        navigationController?.navigationBar.backIndicatorImage = navBackImage
+        navigationController?.navigationBar.backIndicatorTransitionMaskImage = navBackImage
+        navigationItem.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
+        navigationItem.backBarButtonItem?.tintColor = .ypBlackIOS
+    }
+
     private func setUpUI() {
+        configureBackButton()
+
         view.backgroundColor = .ypBlackIOS
         view.addSubview(authScreenImageView)
         view.addSubview(loginButtonView)
