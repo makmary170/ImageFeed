@@ -11,7 +11,7 @@ final class AuthViewController: UIViewController {
 
     // MARK: - Constants
 
-    enum Constants {
+    enum AuthViewConstants {
         static let showWebViewSegueIdentifier = "ShowWebView"
     }
 

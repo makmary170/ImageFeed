@@ -10,11 +10,18 @@ import WebKit
 
 final class WebViewViewController: UIViewController {
 
+    // MARK: - Constants
+
+    enum WebViewConstants {
+        static let unsplashAuthorizeURLString = "https://unsplash.com/oauth/authorize"
+    }
+
     // MARK: - Private Properties
 
     private lazy var webView: WKWebView =  {
         let webView = WKWebView()
         webView.backgroundColor = .ypWhiteIOS
+        webView.translatesAutoresizingMaskIntoConstraints = false
         return webView
     }()
 
@@ -28,6 +35,8 @@ final class WebViewViewController: UIViewController {
     // MARK: - Private Methods
 
     private func setUpUI() {
+        loadAuthView()
+
         view.addSubview(webView)
 
         NSLayoutConstraint.activate([
@@ -38,5 +47,21 @@ final class WebViewViewController: UIViewController {
         ])
 
     }
-}
 
+    private func loadAuthView() {
+        guard var urlComponents = URLComponents(string: WebViewConstants.unsplashAuthorizeURLString)
+                else { fatalError("Bad url!") }
+
+        urlComponents.queryItems = [
+            URLQueryItem(name: "client_id", value: Constants.accessKey),
+            URLQueryItem(name: "redirect_uri", value: Constants.redirectURI),
+            URLQueryItem(name:"response_type", value: "code"),
+            URLQueryItem(name: "scope", value: Constants.accessScope),
+        ]
+
+        guard let url = urlComponents.url else { fatalError("Unable make auth url)") } // TODO: may be show query params
+
+        let request = URLRequest(url: url)
+        webView.load(request)
+    }
+}
