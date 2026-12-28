@@ -43,6 +43,23 @@ final class AuthViewController: UIViewController {
         setUpUI()
     }
 
+    // MARK: - Public Methods
+
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == AuthViewConstants.showWebViewSegueIdentifier {
+            guard let viewController = segue.destination as? WebViewViewController
+                    else {
+                assertionFailure("Invalid segue destination")
+                return
+            }
+
+            viewController.delegate = self
+
+        } else {
+            super.prepare(for: segue, sender: sender)
+        }
+    }
+
     // MARK: - Private methods
 
     private func configureBackButton() {
@@ -71,6 +88,20 @@ final class AuthViewController: UIViewController {
             loginButtonView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
             loginButtonView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -90),
         ])
+    }
+}
+
+// MARK: - WebViewViewControllerDelegate
+
+extension AuthViewController: WebViewViewControllerDelegate{
+
+    func webViewViewController(_ vc: WebViewViewController, didAuthenticateWithCode code: String) {
+
+    // TODO: will be later
+    }
+
+    func webViewViewControllerDidCancel(_ vc: WebViewViewController) {
+        vc.dismiss(animated: true)
     }
 }
 

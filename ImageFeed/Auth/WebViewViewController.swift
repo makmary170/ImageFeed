@@ -10,10 +10,13 @@ import WebKit
 
 final class WebViewViewController: UIViewController {
 
+    weak var delegate: WebViewViewControllerDelegate?
+
     // MARK: - Constants
 
     enum WebViewConstants {
         static let unsplashAuthorizeURLString = "https://unsplash.com/oauth/authorize"
+        static let codeAuthString = "/oauth/authorize/native"
     }
 
     // MARK: - Private Properties
@@ -29,6 +32,9 @@ final class WebViewViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+
+        webView.navigationDelegate = self
+
         setUpUI()
     }
 
@@ -65,3 +71,35 @@ final class WebViewViewController: UIViewController {
         webView.load(request)
     }
 }
+
+// MARK: - WKNavigationDelegate
+
+extension WebViewViewController: WKNavigationDelegate {
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
+
+        if let code = code(from: navigationAction) {
+            // TODO: process code
+            self.delegate?.webViewViewControllerDidCancel(self)
+            decisionHandler(.cancel)
+        } else {
+            decisionHandler(.allow)
+        }
+    }
+
+    private func code(from navigationAction: WKNavigationAction) -> String? {
+        if
+            let url = navigationAction.request.url,
+            let urlComponents = URLComponents(string: url.absoluteString),
+            urlComponents.path == WebViewConstants.codeAuthString,
+            let items = urlComponents.queryItems,
+            let codeItem = items.first(where: { $0.name == "code"})
+        {
+            return codeItem.value
+
+        } else {
+
+            return nil
+        }
+    }
+}
+
