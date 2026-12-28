@@ -9,12 +9,6 @@ import UIKit
 
 final class AuthViewController: UIViewController {
 
-    // MARK: - Constants
-
-    enum AuthViewConstants {
-        static let showWebViewSegueIdentifier = "ShowWebView"
-    }
-
     // MARK: - IBOutlets
 
     @IBOutlet private weak var loginButton: UIButton!
@@ -29,10 +23,11 @@ final class AuthViewController: UIViewController {
     }()
 
     private lazy var loginButtonView: UIButton = {
-        self.loginButton.layer.cornerRadius = 16
-        self.loginButton.backgroundColor = .ypWhiteIOS
-        self.loginButton.setTitle("Войти", for: .normal)
-        self.loginButton.translatesAutoresizingMaskIntoConstraints = false
+        loginButton.layer.cornerRadius = 16
+        loginButton.backgroundColor = .ypWhiteIOS
+        loginButton.setTitle("Войти", for: .normal)
+        loginButton.translatesAutoresizingMaskIntoConstraints = false
+        loginButton.addTarget(self, action: #selector(didTapLoginButton), for: .touchUpInside)
         return loginButton
     }()
 
@@ -43,24 +38,13 @@ final class AuthViewController: UIViewController {
         setUpUI()
     }
 
-    // MARK: - Public Methods
-
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if segue.identifier == AuthViewConstants.showWebViewSegueIdentifier {
-            guard let viewController = segue.destination as? WebViewViewController
-                    else {
-                assertionFailure("Invalid segue destination")
-                return
-            }
-
-            viewController.delegate = self
-
-        } else {
-            super.prepare(for: segue, sender: sender)
-        }
-    }
-
     // MARK: - Private methods
+
+    @objc private func didTapLoginButton() {
+        let vc = WebViewViewController()
+        vc.delegate = self
+        navigationController?.pushViewController(vc, animated: true)
+    }
 
     private func configureBackButton() {
 

@@ -10,7 +10,7 @@ import WebKit
 
 final class WebViewViewController: UIViewController {
 
-    weak var delegate: WebViewViewControllerDelegate?
+    weak var delegate: WebViewViewControllerDelegate? // ссылка НА делегат! САМ делегат - AuthViewController
 
     // MARK: - Constants
 

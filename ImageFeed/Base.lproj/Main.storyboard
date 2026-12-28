@@ -230,9 +230,6 @@
                                 <state key="normal" title="Войти">
                                     <color key="titleColor" name="YP Black (iOS)"/>
                                 </state>
-                                <connections>
-                                    <segue destination="JxT-fD-7qP" kind="show" identifier="ShowWebView" id="jRc-Er-3nq"/>
-                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="kIq-lk-POR"/>
