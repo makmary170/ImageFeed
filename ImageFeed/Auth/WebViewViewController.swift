@@ -28,6 +28,14 @@ final class WebViewViewController: UIViewController {
         return webView
     }()
 
+    private lazy var progressView: UIProgressView = {
+        let progressView = UIProgressView()
+        progressView.tintColor = .ypBlackIOS
+        progressView.translatesAutoresizingMaskIntoConstraints = false
+        progressView.progress = 0.1
+        return progressView
+    }()
+
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
@@ -44,12 +52,17 @@ final class WebViewViewController: UIViewController {
         loadAuthView()
 
         view.addSubview(webView)
+        view.addSubview(progressView)
 
         NSLayoutConstraint.activate([
             webView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             webView.leftAnchor.constraint(equalTo: view.leftAnchor),
             webView.rightAnchor.constraint(equalTo: view.rightAnchor),
             webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+
+            progressView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            progressView.leftAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leftAnchor),
+            progressView.rightAnchor.constraint(equalTo: view.safeAreaLayoutGuide.rightAnchor),
         ])
 
     }
