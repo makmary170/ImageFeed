@@ -53,7 +53,7 @@ final class WebViewViewController: UIViewController {
             options: .new,
             context: nil
         )
-        updateProgress() // TODO: Зачем вызывать здесь еще раз обновление - у нас есть observeValue
+        updateProgress()
     }
 
     override func viewDidDisappear(_ animated: Bool) {
