@@ -32,7 +32,6 @@ final class WebViewViewController: UIViewController {
         let progressView = UIProgressView()
         progressView.tintColor = .ypBlackIOS
         progressView.translatesAutoresizingMaskIntoConstraints = false
-        progressView.progress = 0.1
         return progressView
     }()
 
@@ -44,6 +43,22 @@ final class WebViewViewController: UIViewController {
         webView.navigationDelegate = self
 
         setUpUI()
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(true)
+        webView.addObserver(
+            self,
+            forKeyPath: #keyPath(WKWebView.estimatedProgress),
+            options: .new,
+            context: nil
+        )
+        updateProgress() // TODO: Зачем вызывать здесь еще раз обновление - у нас есть observeValue
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(true)
+        webView.removeObserver(self, forKeyPath: #keyPath(WKWebView.estimatedProgress))
     }
 
     // MARK: - Private Methods
@@ -78,12 +93,33 @@ final class WebViewViewController: UIViewController {
             URLQueryItem(name: "scope", value: Constants.accessScope),
         ]
 
-        guard let url = urlComponents.url else { fatalError("Unable make auth url)") } // TODO: may be show query params
+        guard let url = urlComponents.url else { fatalError("Unable make auth url)") }
 
         let request = URLRequest(url: url)
         webView.load(request)
     }
+
+    private func updateProgress() {
+        progressView.progress = Float(webView.estimatedProgress)
+        progressView.isHidden = fabs(webView.estimatedProgress - 1.0 ) <= 0.0001
+    }
+
+    // MARK: - Public methods
+
+    override func observeValue(
+        forKeyPath keyPath: String?,
+        of object: Any?,
+        change: [NSKeyValueChangeKey : Any]?,
+        context: UnsafeMutableRawPointer?
+    ) {
+        if keyPath == #keyPath(WKWebView.estimatedProgress){
+            updateProgress()
+        } else {
+            super.observeValue(forKeyPath: keyPath, of: object, change: change, context: context)
+        }
+    }
 }
+
 
 // MARK: - WKNavigationDelegate
 
@@ -92,7 +128,7 @@ extension WebViewViewController: WKNavigationDelegate {
 
         if let code = code(from: navigationAction) {
             // TODO: process code
-            self.delegate?.webViewViewControllerDidCancel(self)
+            delegate?.webViewViewControllerDidCancel(self)
             decisionHandler(.cancel)
         } else {
             decisionHandler(.allow)
