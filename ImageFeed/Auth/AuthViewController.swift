@@ -15,6 +15,10 @@ final class AuthViewController: UIViewController {
 
     // MARK: - Private properties
 
+    private let oauth2Service = OAuth2Service.shared
+
+    weak var delegate: OAuth2Service?
+
     private lazy var authScreenImageView: UIImageView = {
         let authScreenImage = UIImage(named: "AuthScreen")
         let authScreenImageView = UIImageView(image: authScreenImage)
