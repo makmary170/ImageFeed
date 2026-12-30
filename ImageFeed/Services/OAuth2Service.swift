@@ -42,21 +42,23 @@ final class OAuth2Service {
         return request
     }
 
-    private func fetchOAuthToken(code: String, handler: @escaping (Result<Data, Error>) -> Void) {
+    private func fetchOAuthToken(code: String, completion: @escaping (Result<OAuthTokenResponseBody, Error>) -> Void ) {
         guard let request = makeBearerTokenRequest(code: code)
         else { fatalError("We have not request") }
 
-        let task = URLSession.shared.dataTask(with: request) {
-            data, response, error in
 
-            if let error = error {
-                handler(.failure(error))
+        let task = URLSession.shared.data(for: request, completion: { result in
+            switch result {
+            case .success(let data):
+                do {
+                    let bearerToken = try JSONDecoder().decode(OAuthTokenResponseBody.self, from: data)
+                    completion(.success(bearerToken))
+                } catch {
+                    completion(.failure(NetworkError.invalidRequest))
+                }
+            case .failure(let error):
+                completion(.failure(error))
             }
-
-            guard let data = data else { return }
-            handler(.success(data))
-        }
-
-        task.resume()
+        })
     }
 }
