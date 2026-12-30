@@ -15,15 +15,7 @@ final class OAuth2Service {
 
     // MARK: - Initializers
 
-    private init() {
-
-    }
-
-    //    private func setDelegate() {
-    //        let vc = AuthViewController()
-    //        vc.delegate = self
-    //    }
-
+    private init() {}
 
     // MARK: - Private methods
 
@@ -48,5 +40,23 @@ final class OAuth2Service {
         request.httpMethod = "POST"
 
         return request
+    }
+
+    private func fetchOAuthToken(code: String, handler: @escaping (Result<Data, Error>) -> Void) {
+        guard let request = makeBearerTokenRequest(code: code)
+        else { fatalError("We have not request") }
+
+        let task = URLSession.shared.dataTask(with: request) {
+            data, response, error in
+
+            if let error = error {
+                handler(.failure(error))
+            }
+
+            guard let data = data else { return }
+            handler(.success(data))
+        }
+
+        task.resume()
     }
 }
