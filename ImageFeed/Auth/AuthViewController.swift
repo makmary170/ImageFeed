@@ -17,6 +17,8 @@ final class AuthViewController: UIViewController {
 
     private let oauth2Service = OAuth2Service.shared
 
+    private let oauth2TokenStorage = OAuth2TokenStorage.shared
+
     weak var delegate: OAuth2Service?
 
     private lazy var authScreenImageView: UIImageView = {
@@ -84,8 +86,22 @@ final class AuthViewController: UIViewController {
 extension AuthViewController: WebViewViewControllerDelegate{
 
     func webViewViewController(_ vc: WebViewViewController, didAuthenticateWithCode code: String) {
+        oauth2Service.fetchOAuthToken(code: code, completion: {
+            [weak self] result in
 
-    // TODO: will be later
+            guard let self else { return }
+            switch result {
+            case .success(let bearerToken):
+                oauth2TokenStorage.token = bearerToken
+                print(oauth2TokenStorage.token)
+                print(UserDefaults.standard.string(forKey: "token") ?? "")
+                print("Vot")
+
+            case .failure(let error):
+                print(error)
+                print(NetworkError.invalidRequest)
+            }
+        })
     }
 
     func webViewViewControllerDidCancel(_ vc: WebViewViewController) {

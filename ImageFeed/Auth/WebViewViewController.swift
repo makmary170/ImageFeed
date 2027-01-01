@@ -127,7 +127,6 @@ extension WebViewViewController: WKNavigationDelegate {
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
         // Auth code: "O3puSg6QyD5F8bc9I-_ExMqisi6m8Mmgsa5Kc91jKkA"
         if let code = code(from: navigationAction) {
-//            // TODO: process code
             delegate?.webViewViewController(self, didAuthenticateWithCode: code)
             decisionHandler(.cancel)
         } else {

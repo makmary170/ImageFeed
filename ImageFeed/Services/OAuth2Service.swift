@@ -34,7 +34,7 @@ final class OAuth2Service {
         ]
 
         guard let requestUrl = urlComponents.url
-        else { fatalError("Could't construct request url!") }
+                else { fatalError("Could't construct request url!") }
 
         var request = URLRequest(url: requestUrl)
         request.httpMethod = "POST"
@@ -42,23 +42,33 @@ final class OAuth2Service {
         return request
     }
 
-    private func fetchOAuthToken(code: String, completion: @escaping (Result<OAuthTokenResponseBody, Error>) -> Void ) {
-        guard let request = makeBearerTokenRequest(code: code)
-        else { fatalError("We have not request") }
+    // MARK: - Public methods
 
+    // TODO: Add String as Result <String, Error>
+    func fetchOAuthToken(code: String, completion: @escaping (Result<String, Error>) -> Void ) {
+        guard let request = makeBearerTokenRequest(code: code)
+                else { preconditionFailure("We have not request") }
 
         let task = URLSession.shared.data(for: request, completion: { result in
             switch result {
             case .success(let data):
                 do {
-                    let bearerToken = try JSONDecoder().decode(OAuthTokenResponseBody.self, from: data)
+                    print(String(data: data, encoding: .utf8))
+                    let response = try JSONDecoder().decode(OAuthTokenResponseBody.self, from: data)
+                    let bearerToken = response.access_token
                     completion(.success(bearerToken))
+
                 } catch {
+                    print(NetworkError.invalidRequest)
                     completion(.failure(NetworkError.invalidRequest))
                 }
+
             case .failure(let error):
+                print(error)
                 completion(.failure(error))
             }
         })
+
+        task.resume()
     }
 }
