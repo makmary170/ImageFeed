@@ -29,6 +29,7 @@ final class OAuth2Service {
                 do {
                     let response = try JSONDecoder().decode(OAuthTokenResponseBody.self, from: data)
                     let bearerToken = response.access_token
+                    print("Resp \(response.access_token)")
                     completion(.success(bearerToken))
 
                 } catch {

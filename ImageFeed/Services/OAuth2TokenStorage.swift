@@ -40,4 +40,10 @@ final class OAuth2TokenStorage {
             storage.setValue(newValue, forKey: Keys.token.rawValue)
         }
     }
+
+    // MARK: - Public Methods
+
+    func store(code: String) {
+        OAuth2TokenStorage.shared.token = code
+    }
 }
