@@ -17,6 +17,34 @@ final class OAuth2Service {
 
     private init() {}
 
+    // MARK: - Public methods
+
+    func fetchOAuthToken(code: String, completion: @escaping (Result<String, Error>) -> Void ) {
+        guard let request = makeBearerTokenRequest(code: code)
+                else { preconditionFailure("We have not request") }
+
+        let task = URLSession.shared.data(for: request, completion: { result in
+            switch result {
+            case .success(let data):
+                do {
+                    let response = try JSONDecoder().decode(OAuthTokenResponseBody.self, from: data)
+                    let bearerToken = response.access_token
+                    completion(.success(bearerToken))
+
+                } catch {
+                    print(NetworkError.decodingError(error))
+                    completion(.failure(NetworkError.decodingError(error)))
+                }
+
+            case .failure(let error):
+                print(error)
+                completion(.failure(error))
+            }
+        })
+
+        task.resume()
+    }
+
     // MARK: - Private methods
 
     private func makeBearerTokenRequest(code: String) -> URLRequest? {
@@ -40,35 +68,5 @@ final class OAuth2Service {
         request.httpMethod = "POST"
 
         return request
-    }
-
-    // MARK: - Public methods
-
-    // TODO: Add String as Result <String, Error>
-    func fetchOAuthToken(code: String, completion: @escaping (Result<String, Error>) -> Void ) {
-        guard let request = makeBearerTokenRequest(code: code)
-                else { preconditionFailure("We have not request") }
-
-        let task = URLSession.shared.data(for: request, completion: { result in
-            switch result {
-            case .success(let data):
-                do {
-                    print(String(data: data, encoding: .utf8))
-                    let response = try JSONDecoder().decode(OAuthTokenResponseBody.self, from: data)
-                    let bearerToken = response.access_token
-                    completion(.success(bearerToken))
-
-                } catch {
-                    print(NetworkError.invalidRequest)
-                    completion(.failure(NetworkError.invalidRequest))
-                }
-
-            case .failure(let error):
-                print(error)
-                completion(.failure(error))
-            }
-        })
-
-        task.resume()
     }
 }

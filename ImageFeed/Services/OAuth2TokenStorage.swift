@@ -13,6 +13,13 @@ final class OAuth2TokenStorage {
 
     private let storage: UserDefaults = .standard
 
+
+    // MARK: - Enums
+
+    private enum Keys: String {
+        case token
+    }
+
     // MARK: - Static properties
 
     static let shared = OAuth2TokenStorage()
@@ -26,11 +33,11 @@ final class OAuth2TokenStorage {
    var token: String {
 
         get {
-            storage.string(forKey: "token") ?? ""
+            storage.string(forKey: Keys.token.rawValue) ?? ""
         }
 
         set {
-            storage.setValue(newValue, forKey: "token")
+            storage.setValue(newValue, forKey: Keys.token.rawValue)
         }
     }
 }

@@ -85,17 +85,18 @@ final class AuthViewController: UIViewController {
 
 extension AuthViewController: WebViewViewControllerDelegate{
 
+    // MARK: - Public methods
+
     func webViewViewController(_ vc: WebViewViewController, didAuthenticateWithCode code: String) {
         oauth2Service.fetchOAuthToken(code: code, completion: {
             [weak self] result in
 
             guard let self else { return }
+
             switch result {
-            case .success(let bearerToken):
-                oauth2TokenStorage.token = bearerToken
-                print(oauth2TokenStorage.token)
-                print(UserDefaults.standard.string(forKey: "token") ?? "")
-                print("Vot")
+            case .success(let code):
+
+                oauth2TokenStorage.token = code
 
             case .failure(let error):
                 print(error)

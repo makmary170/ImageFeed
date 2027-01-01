@@ -124,8 +124,10 @@ final class WebViewViewController: UIViewController {
 // MARK: - WKNavigationDelegate
 
 extension WebViewViewController: WKNavigationDelegate {
+
+    // MARK: - Public methods
+
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
-        // Auth code: "O3puSg6QyD5F8bc9I-_ExMqisi6m8Mmgsa5Kc91jKkA"
         if let code = code(from: navigationAction) {
             delegate?.webViewViewController(self, didAuthenticateWithCode: code)
             decisionHandler(.cancel)
@@ -133,6 +135,8 @@ extension WebViewViewController: WKNavigationDelegate {
             decisionHandler(.allow)
         }
     }
+
+    // MARK: - Private methods
 
     private func code(from navigationAction: WKNavigationAction) -> String? {
         if
