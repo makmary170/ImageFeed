@@ -97,8 +97,6 @@ extension AuthViewController: WebViewViewControllerDelegate{
             case .success(let bearerToken):
 
                 oauth2TokenStorage.store(bearerToken)
-//                print(code)
-//                print(UserDefaults.standard.string(forKey: "token"))
             case .failure(let error):
                 print(error)
                 print(NetworkError.invalidRequest)
