@@ -43,7 +43,7 @@ final class OAuth2TokenStorage {
 
     // MARK: - Public Methods
 
-    func store(code: String) {
-        OAuth2TokenStorage.shared.token = code
+    func store( _ bearerToken: String) {
+        OAuth2TokenStorage.shared.token = bearerToken
     }
 }
